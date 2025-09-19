@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chess Board 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #333;
+        }
+        .white {
+            background-color: #f0d9b5;
+        }
+        .black {
+            background-color: #b58863;
+        }
+        .label {
+            background-color: #ddd;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table id="chessboard"></table>
+
+    <script>
+        const table = document.getElementById('chessboard');
+        const size = 8;
+        const colLabels = ['A','B','C','D','E','F','G','H'];
+
+        for (let i = 0; i <= size; i++) {
+            const row = document.createElement('tr');
+
+            for (let j = 0; j <= size; j++) {
+                const cell = document.createElement('td');
+
+                
+                if (i === 0 && j > 0) {
+                    cell.textContent = colLabels[j - 1];
+                    cell.classList.add('label');
+                } else if (j === 0 && i > 0) {
+                    cell.textContent = size - i + 1;
+                    cell.classList.add('label');
+                } else if (i > 0 && j > 0) {
+                    const isWhite = (i + j) % 2 === 0;
+                    cell.className = isWhite ? 'white' : 'black';
+                } else {
+                   
+                    cell.classList.add('label');
+                }
+
+                row.appendChild(cell);
+            }
+
+            table.appendChild(row);
+        }
+    </script>
+</body>
+</html>
